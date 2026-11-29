@@ -1,8 +1,17 @@
-// Screenshot staging: ?shot=start|play|end&seed=N puts the game straight into a scene that shows one
-// part of the game, instead of playing it. start is the title screen, play is a run a little way in
-// with a pit, a tunnel and the flip meter part charged, end is the win screen after all six gems.
-import { PLAYER } from './config.js';
+// Screenshot staging: ?shot=start|play|flip|end&seed=N puts the game straight into a scene that shows
+// one part of the game, instead of playing it. start is the title screen, play is a run a little way
+// in with a pit, a tunnel and the flip meter part charged, flip is the twist itself (meter full, F
+// pressed, the digger falling up onto the ceiling island), end is the win screen after all six gems.
+import { FLIP, PLAYER, STEP, VIEW } from './config.js';
 import { MODE_PLAY, MODE_START } from './game.js';
+
+/** Controls that press nothing: used to let the staged world run on its own. */
+function neutral() {
+  return {
+    move: 0, jump: false, mine: false, place: false, flip: false, slot: -1,
+    mouse: { x: VIEW.width / 2, y: VIEW.height / 2 },
+  };
+}
 
 /** Move the digger's middle onto a cell, so the staged digging is always in reach. */
 function standOn(game, x, y) {
@@ -63,6 +72,18 @@ export function stageShot(name, game) {
     player.body.vy = 0;
     player.body.onGround = true;
     player.body.facing = -1;
+    game.follow(1);
+    return 0;
+  }
+
+  if (name === 'flip') {
+    // The twist: a full meter, F pressed, and the digger falls up until it stands on the island.
+    run.mode = MODE_PLAY;
+    physics.charge(FLIP.full);
+    game.flip();
+    for (let step = 0; step < 600 && !player.body.onGround; step += 1) game.step(STEP, neutral());
+    run.message = 'Gravity flipped — falling up';
+    run.messageClock = 999;
     game.follow(1);
     return 0;
   }
