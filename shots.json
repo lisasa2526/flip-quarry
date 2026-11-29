@@ -1,0 +1,6 @@
+[
+  { "name": "1-start.png", "query": "?shot=start&seed=7", "scene": "Title screen: FLIP QUARRY, the instructions and the Start digging button over the quarry." },
+  { "name": "2-play.png", "query": "?shot=play&seed=7", "scene": "Mid-run: a pit and tunnel dug by hand, a stair of placed blocks, one gem taken and the flip meter part charged." },
+  { "name": "3-flip.png", "query": "?seed=7", "scene": "The flip at work: charged at the surface, F pressed, gravity up and the digger falling upward to hang from the ceiling island where three gems show." },
+  { "name": "4-end.png", "query": "?shot=end&seed=7", "scene": "Win screen: all six gems, the time, the run's tally and score, and the Dig again button." }
+]
